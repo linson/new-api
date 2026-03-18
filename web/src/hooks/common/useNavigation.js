@@ -26,6 +26,8 @@ export const useNavigation = (t, docsLink, headerNavModules) => {
       home: true,
       console: true,
       pricing: true,
+      skills: true,
+      hotapps: true,
       docs: true,
       about: true,
     };
@@ -48,6 +50,16 @@ export const useNavigation = (t, docsLink, headerNavModules) => {
         text: t('模型广场'),
         itemKey: 'pricing',
         to: '/pricing',
+      },
+      {
+        text: t('技能广场'),
+        itemKey: 'skills',
+        to: '/skills',
+      },
+      {
+        text: t('热门应用'),
+        itemKey: 'hotapps',
+        to: '/hotapps',
       },
       ...(docsLink
         ? [

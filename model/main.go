@@ -280,6 +280,8 @@ func migrateDB() error {
 		&SubscriptionPreConsumeRecord{},
 		&CustomOAuthProvider{},
 		&UserOAuthBinding{},
+		&HotSkill{},
+		&HotApp{},
 	)
 	if err != nil {
 		return err
@@ -292,6 +294,10 @@ func migrateDB() error {
 		if err := DB.AutoMigrate(&SubscriptionPlan{}); err != nil {
 			return err
 		}
+	}
+	// Seed default hot apps
+	if err := SeedDefaultHotApps(); err != nil {
+		common.SysLog("failed to seed default hot apps: " + err.Error())
 	}
 	return nil
 }
@@ -328,6 +334,8 @@ func migrateDBFast() error {
 		{&SubscriptionPreConsumeRecord{}, "SubscriptionPreConsumeRecord"},
 		{&CustomOAuthProvider{}, "CustomOAuthProvider"},
 		{&UserOAuthBinding{}, "UserOAuthBinding"},
+		{&HotSkill{}, "HotSkill"},
+		{&HotApp{}, "HotApp"},
 	}
 	// 动态计算migration数量，确保errChan缓冲区足够大
 	errChan := make(chan error, len(migrations))
@@ -362,6 +370,10 @@ func migrateDBFast() error {
 		}
 	}
 	common.SysLog("database migrated")
+	// Seed default hot apps
+	if err := SeedDefaultHotApps(); err != nil {
+		common.SysLog("failed to seed default hot apps: " + err.Error())
+	}
 	return nil
 }
 

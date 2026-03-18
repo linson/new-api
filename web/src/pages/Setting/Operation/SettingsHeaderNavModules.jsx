@@ -46,6 +46,8 @@ export default function SettingsHeaderNavModules(props) {
       enabled: true,
       requireAuth: false, // 默认不需要登录鉴权
     },
+    skills: true,
+    hotapps: true,
     docs: true,
     about: true,
   });
@@ -86,6 +88,8 @@ export default function SettingsHeaderNavModules(props) {
         enabled: true,
         requireAuth: false,
       },
+      skills: true,
+      hotapps: true,
       docs: true,
       about: true,
     };
@@ -142,6 +146,10 @@ export default function SettingsHeaderNavModules(props) {
           };
         }
 
+        // 向后兼容：补充新增字段
+        if (modules.skills === undefined) modules.skills = true;
+        if (modules.hotapps === undefined) modules.hotapps = true;
+
         setHeaderNavModules(modules);
       } catch (error) {
         // 使用默认配置
@@ -152,6 +160,8 @@ export default function SettingsHeaderNavModules(props) {
             enabled: true,
             requireAuth: false,
           },
+          skills: true,
+          hotapps: true,
           docs: true,
           about: true,
         };
@@ -177,6 +187,16 @@ export default function SettingsHeaderNavModules(props) {
       title: t('模型广场'),
       description: t('模型定价，需要登录访问'),
       hasSubConfig: true, // 标识该模块有子配置
+    },
+    {
+      key: 'skills',
+      title: t('技能广场'),
+      description: t('展示热门 AI 技能'),
+    },
+    {
+      key: 'hotapps',
+      title: t('热门应用'),
+      description: t('展示推荐应用入口'),
     },
     {
       key: 'docs',

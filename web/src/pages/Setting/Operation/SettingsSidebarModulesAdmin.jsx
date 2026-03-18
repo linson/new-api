@@ -66,6 +66,8 @@ export default function SettingsSidebarModulesAdmin(props) {
       redemption: true,
       user: true,
       subscription: true,
+      'hot-skills': true,
+      'hot-apps': true,
       setting: true,
     },
   });
@@ -127,6 +129,8 @@ export default function SettingsSidebarModulesAdmin(props) {
         redemption: true,
         user: true,
         subscription: true,
+        'hot-skills': true,
+        'hot-apps': true,
         setting: true,
       },
     };
@@ -174,6 +178,9 @@ export default function SettingsSidebarModulesAdmin(props) {
     if (props.options && props.options.SidebarModulesAdmin) {
       try {
         const modules = JSON.parse(props.options.SidebarModulesAdmin);
+        // 向后兼容：补充新增字段
+        if (modules.admin && modules.admin['hot-skills'] === undefined) modules.admin['hot-skills'] = true;
+        if (modules.admin && modules.admin['hot-apps'] === undefined) modules.admin['hot-apps'] = true;
         setSidebarModulesAdmin(modules);
       } catch (error) {
         // 使用默认配置
@@ -196,6 +203,8 @@ export default function SettingsSidebarModulesAdmin(props) {
             redemption: true,
             user: true,
             subscription: true,
+            'hot-skills': true,
+            'hot-apps': true,
             setting: true,
           },
         };
@@ -271,6 +280,16 @@ export default function SettingsSidebarModulesAdmin(props) {
           description: t('兑换码生成管理'),
         },
         { key: 'user', title: t('用户管理'), description: t('用户账户管理') },
+        {
+          key: 'hot-skills',
+          title: t('技能管理'),
+          description: t('热门技能管理'),
+        },
+        {
+          key: 'hot-apps',
+          title: t('应用管理'),
+          description: t('推荐应用管理'),
+        },
         {
           key: 'setting',
           title: t('系统设置'),

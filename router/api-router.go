@@ -31,6 +31,8 @@ func SetApiRouter(router *gin.Engine) {
 		//apiRouter.GET("/midjourney", controller.GetMidjourney)
 		apiRouter.GET("/home_page_content", controller.GetHomePageContent)
 		apiRouter.GET("/pricing", middleware.TryUserAuth(), controller.GetPricing)
+		apiRouter.GET("/hot_skills", controller.GetHotSkillsPublic)
+		apiRouter.GET("/hot_apps", controller.GetHotAppsPublic)
 		apiRouter.GET("/verification", middleware.EmailVerificationRateLimit(), middleware.TurnstileCheck(), controller.SendEmailVerification)
 		apiRouter.GET("/reset_password", middleware.CriticalRateLimit(), middleware.TurnstileCheck(), controller.SendPasswordResetEmail)
 		apiRouter.POST("/user/reset", middleware.CriticalRateLimit(), controller.ResetPassword)
@@ -368,6 +370,30 @@ func SetApiRouter(router *gin.Engine) {
 			deploymentsRoute.PUT("/:id/name", controller.UpdateDeploymentName)
 			deploymentsRoute.POST("/:id/extend", controller.ExtendDeployment)
 			deploymentsRoute.DELETE("/:id", controller.DeleteDeployment)
+		}
+
+		// Hot Skills management (admin)
+		hotSkillRoute := apiRouter.Group("/hot_skills")
+		hotSkillRoute.Use(middleware.AdminAuth())
+		{
+			hotSkillRoute.GET("/admin", controller.GetAllHotSkills)
+			hotSkillRoute.GET("/search", controller.SearchHotSkills)
+			hotSkillRoute.GET("/:id", controller.GetHotSkill)
+			hotSkillRoute.POST("/", controller.CreateHotSkill)
+			hotSkillRoute.PUT("/", controller.UpdateHotSkill)
+			hotSkillRoute.DELETE("/:id", controller.DeleteHotSkill)
+		}
+
+		// Hot Apps management (admin)
+		hotAppRoute := apiRouter.Group("/hot_apps")
+		hotAppRoute.Use(middleware.AdminAuth())
+		{
+			hotAppRoute.GET("/admin", controller.GetAllHotApps)
+			hotAppRoute.GET("/search", controller.SearchHotApps)
+			hotAppRoute.GET("/:id", controller.GetHotApp)
+			hotAppRoute.POST("/", controller.CreateHotApp)
+			hotAppRoute.PUT("/", controller.UpdateHotApp)
+			hotAppRoute.DELETE("/:id", controller.DeleteHotApp)
 		}
 	}
 }

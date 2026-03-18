@@ -49,6 +49,8 @@ import OAuth2Callback from './components/auth/OAuth2Callback';
 import PersonalSetting from './components/settings/PersonalSetting';
 import Setup from './pages/Setup';
 import SetupCheck from './components/layout/SetupCheck';
+import HotSkillAdmin from './pages/HotSkillAdmin';
+import HotAppAdmin from './pages/HotAppAdmin';
 
 const Home = lazy(() => import('./pages/Home'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
@@ -56,6 +58,8 @@ const About = lazy(() => import('./pages/About'));
 const UserAgreement = lazy(() => import('./pages/UserAgreement'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const Docs = lazy(() => import('./pages/Docs'));
+const SkillsPlaza = lazy(() => import('./pages/SkillsPlaza'));
+const HotApps = lazy(() => import('./pages/HotApps'));
 
 function DynamicOAuth2Callback() {
   const { provider } = useParams();
@@ -333,6 +337,38 @@ function App() {
                 <Pricing />
               </Suspense>
             )
+          }
+        />
+        <Route
+          path='/skills'
+          element={
+            <Suspense fallback={<Loading></Loading>} key={location.pathname}>
+              <SkillsPlaza />
+            </Suspense>
+          }
+        />
+        <Route
+          path='/hotapps'
+          element={
+            <Suspense fallback={<Loading></Loading>} key={location.pathname}>
+              <HotApps />
+            </Suspense>
+          }
+        />
+        <Route
+          path='/console/hot-skills'
+          element={
+            <AdminRoute>
+              <HotSkillAdmin />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path='/console/hot-apps'
+          element={
+            <AdminRoute>
+              <HotAppAdmin />
+            </AdminRoute>
           }
         />
         <Route

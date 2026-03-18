@@ -49,6 +49,8 @@ const routerMap = {
   deployment: '/console/deployment',
   playground: '/console/playground',
   personal: '/console/personal',
+  'hot-skills': '/console/hot-skills',
+  'hot-apps': '/console/hot-apps',
 };
 
 const SiderBar = ({ onNavigate = () => {} }) => {
@@ -181,6 +183,18 @@ const SiderBar = ({ onNavigate = () => {} }) => {
         text: t('用户管理'),
         itemKey: 'user',
         to: '/user',
+        className: isAdmin() ? '' : 'tableHiddle',
+      },
+      {
+        text: t('技能管理'),
+        itemKey: 'hot-skills',
+        to: '/console/hot-skills',
+        className: isAdmin() ? '' : 'tableHiddle',
+      },
+      {
+        text: t('应用管理'),
+        itemKey: 'hot-apps',
+        to: '/console/hot-apps',
         className: isAdmin() ? '' : 'tableHiddle',
       },
       {
